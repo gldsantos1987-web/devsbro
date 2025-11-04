@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Test Typewriter</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding:40px; }
+  .static { font-weight:600; font-size:20px; color:#26303f; margin-bottom:8px;}
+  .type { font-family: monospace; color:#3b82f6; font-weight:600; font-size:18px; }
+  .caret { display:inline-block; width:10px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0 } }
+</style>
+<div class="static">Soluções digitais com foco em performance.</div>
+<div class="type" id="t"></div><span class="caret">▌</span>
+
+<script>
+const phrases = ["Criamos aplicações escaláveis.","Design focado em experiência.","Entrega contínua, com qualidade."];
+let i=0, txt="", del=false, idx=0;
+const el=document.getElementById('t');
+function step(){
+  const p=phrases[i];
+  if(!del){
+    if(idx<=p.length){ txt=p.slice(0,idx); idx++; el.textContent=txt; setTimeout(step,80); }
+    else { del=true; setTimeout(step,900); }
+  } else {
+    if(idx>0){ idx--; txt=p.slice(0,idx); el.textContent=txt; setTimeout(step,40); }
+    else { del=false; i=(i+1)%phrases.length; setTimeout(step,200); }
+  }
+}
+step();
+</script>

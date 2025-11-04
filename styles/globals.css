@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================
+   Global base & font-face
+   ============================ */
+html, body, #__next { height: 100%; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+@font-face {
+  font-family: 'MyBrand';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================
+   Helpers
+   ============================ */
+.movable {
+  /* usa as variáveis --tx e --ty; valor padrão 0 caso não definido */
+  transform: translate(var(--tx, 0), var(--ty, 0));
+  transition: transform 0.12s ease;
+}
+
+/* ============================
+   site-name variants (single defs)
+   ============================ */
+.site-name {
+  font-family: 'Josefin Sans', system-ui, -apple-system, sans-serif;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), filter 220ms;
+  will-change: transform, filter;
+}
+.site-name:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 12px 30px rgba(37,99,235,0.16));
+}
+
+.site-name.soft-shadow {
+  font-weight: 700;
+  font-size: 50px;
+  color: #2563EB;
+  text-shadow: 0 6px 18px rgba(37,99,235,0.14);
+}
+
+.site-name.gradient {
+  font-weight: 700;
+  font-size: 50px;
+  background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 8px 24px rgba(37,99,235,0.12);
+}
+
+.site-name.glow {
+  font-weight: 700;
+  font-size: 50px;
+  color: #4F46E5;
+  text-shadow:
+    0 0 6px rgba(79,70,229,0.6),
+    0 0 18px rgba(99,102,241,0.25),
+    0 6px 18px rgba(16,24,40,0.06);
+}
+
+.site-name.stroke {
+  font-weight: 700;
+  font-size: 50px;
+  color: #ffffff;
+  -webkit-text-stroke: 1px rgba(37,99,235,0.85);
+  text-shadow: 0 6px 18px rgba(16,24,40,0.12);
+}
+
+.site-name.depth {
+  font-weight: 800;
+  font-size: 50px;
+  color: #1f2937;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.02),
+    0 2px 0 rgba(0,0,0,0.03),
+    0 6px 18px rgba(16,24,40,0.12);
+  transform: translateZ(0);
+}
+
+/* ============================
+   Menu glow / sizing & hover (stable, no layout shift)
+   ============================ */
+/* .glowmenu: smaller glow used for menu items */
+.glowmenu {
+  color: #4F46E5;
+  font-weight: 600;
+  font-size: clamp(14px, 1.2vw, 16px); /* min, responsive preferred, max */
+  text-shadow:
+    0 0 4px rgba(79,70,229,0.45),
+    0 0 12px rgba(99,102,241,0.18);
+  filter: drop-shadow(0 6px 12px rgba(79,70,229,0.12));
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), filter 180ms, text-shadow 180ms;
+}
+
+/* menu anchors: inline-block prevents reflow when transformed */
+.header-right a,
+.header-right a.glowmenu {
+  display: inline-block;
+  color: inherit;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 180ms ease, transform 180ms cubic-bezier(.2,.9,.2,1), text-shadow 180ms;
+  transform-origin: center center;
+  will-change: transform, text-shadow;
+  text-decoration: none;
+  padding: 2px 6px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* hover / focus: color change + transform (no font-size change) */
+.header-right a:hover,
+.header-right a:focus-visible,
+.header-right a.glowmenu:hover,
+.header-right a.glowmenu:focus-visible {
+  color: #FBBF24;
+  transform: translateY(-3px) scale(1.06);
+  text-shadow:
+    0 2px 6px rgba(79,70,229,0.12),
+    0 6px 18px rgba(79,70,229,0.08);
+}
+
+/* subtle default glow helper */
+.header-right a.subtle-glow {
+  text-shadow: 0 2px 8px rgba(79,70,229,0.12);
+}
+
+/* ============================
+   Titles / typewriter glow (controlled, responsive)
+   ============================ */
+.glowtitle {
+  color: #4F46E5;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 28px);
+  text-shadow:
+    0 0 6px rgba(79,70,229,0.55),
+    0 0 14px rgba(99,102,241,0.16),
+    0 4px 12px rgba(16,24,40,0.05);
+  filter: drop-shadow(0 10px 22px rgba(79,70,229,0.16));
+  transition: transform 200ms cubic-bezier(.2,.9,.2,1), filter 200ms, text-shadow 200ms;
+}
+.glowtitle:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 14px 30px rgba(79,70,229,0.20));
+}
+/* only boost a little when used inside the typewriter-slot */
+.typewriter-slot .glowtitle {
+  text-shadow:
+    0 0 8px rgba(79,70,229,0.6),
+    0 0 18px rgba(99,102,241,0.25),
+    0 6px 18px rgba(16,24,40,0.06);
+  filter: drop-shadow(0 12px 28px rgba(79,70,229,0.18));
+}
+
+/* pointer-events helper for absolute banners that should still accept hover on text */
+.absoluteWrap { pointer-events: none; }
+.absoluteWrap .site-name,
+.absoluteWrap .glowtitle,
+.absoluteWrap .site-name.glow { pointer-events: auto; }
+
+/* ===== Typewriter color: amarelo do hover do menu ===== */
+.typewriter-yellow {
+  color: #FBBF24; /* amarelo do hover do menu */
+  font-weight: 700;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.85),
+    0 2px 8px rgba(251,191,36,0.22),
+    0 6px 20px rgba(16,24,40,0.06);
+  filter: drop-shadow(0 10px 20px rgba(251,191,36,0.10));
+  transition: transform 200ms cubic-bezier(.2,.9,.2,1), filter 200ms, text-shadow 200ms;
+}
+.typewriter-yellow:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: drop-shadow(0 14px 30px rgba(251,191,36,0.12));
+}
+
+/* ============================
+   Header background icons — single consolidated block
+   ============================ */
+/* ===== pollen animation for header icons ===== */
+.header-bg-icons {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hb-top, 2vh);
+  height: var(--hb-height, 56vh);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 15; /* abaixo do header content (z-40), acima do resto */
+}
+
+/* base pollen icon style:
+   each icon receives inline CSS vars: --hb-dur, --hb-delay, --hb-rise, --hb-drift, --hb-opacity */
+.header-bg-icons .hb-icon {
+  position: absolute;
+  width: clamp(28px, 6.5vw, 140px);
+  height: auto;
+  opacity: var(--hb-opacity, 0.20);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  filter: blur(0.2px) saturate(0.98);
+  animation-name: pollen;
+  animation-duration: var(--hb-dur, 20s);
+  animation-delay: var(--hb-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  /* play modes create continuous upward flow; we intentionally use linear and loop so each icon repeatedly rises */
+}
+
+/* size helpers (applied by Header.jsx) */
+.header-bg-icons .hb-small { opacity: calc(var(--hb-opacity, 0.20) * 0.75); }
+.header-bg-icons .hb-mid   { opacity: calc(var(--hb-opacity, 0.20) * 1.00); }
+.header-bg-icons .hb-large { opacity: calc(var(--hb-opacity, 0.20) * 1.25); }
+
+/* pollen keyframes:
+   start at position defined by 'top' (inline), then translateY upwards by --hb-rise (vh),
+   drift horizontally by --hb-drift, slightly rotate and fade out */
+@keyframes pollen {
+  0% {
+    transform: translateX(0px) translateY(0px) rotate(0deg) scale(1);
+    opacity: var(--hb-opacity, 0.16);
+  }
+  30% {
+    opacity: calc(var(--hb-opacity, 0.16) * 10.95);
+  }
+  70% {
+    opacity: calc(var(--hb-opacity, 0.16) * 0.6);
+  }
+  100% {
+    transform: translateX(var(--hb-drift, 0px)) translateY(calc(-1 * var(--hb-rise, 40vh))) rotate(var(--hb-rot, 0deg)) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* optional drift class (if you add .hb-drift to an element it will also apply horizontal oscillation via another animation) */
+.header-bg-icons .hb-drift {
+  animation-name: pollen, hb-horizontal;
+  animation-duration: var(--hb-dur, 20s), var(--hb-drift-dur, 6s);
+  animation-iteration-count: infinite, infinite;
+  animation-timing-function: linear, ease-in-out;
+}
+
+/* small horizontal oscillation (not required) */
+@keyframes hb-horizontal {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(calc(var(--hb-drift, 20px) * 0.6)); }
+  100% { transform: translateX(0px); }
+}
+
+/* ensure header content sits above icons */
+header .max-w-6xl { position: relative; z-index: 40; }
+
+/* responsiveness */
+@media (max-width: 768px) {
+  .header-bg-icons { top: calc(var(--hb-top, 2vh) * 0.5); height: calc(var(--hb-height, 56vh) * 0.8); }
+  .header-bg-icons .hb-icon { opacity: calc(var(--hb-opacity, 0.12)); width: clamp(20px, 10vw, 72px); }
+}
+
+/* helpers comment: use --hb-shift to quickly move the entire layer up/down,
+   and tweak the .hb-small/.hb-mid/.hb-large opacities to change visibility. */

@@ -1,0 +1,34 @@
+npm run dev
+
+
+http://10.170.46.11:3000
+
+
+https://github.com/gldsantos1987-web/devsbro.git
+
+
+
+
+
+
+Sim — agora você pode ver o site de duas formas: rodando localmente (rápido, para testar) ou publicando (deploy) na web (recomendado: Vercel para Next.js). Qual prefere? Abaixo explico os dois e dou os comandos exatos.
+
+    Rodar localmente (preview rápido)
+
+    No PowerShell, dentro da pasta devsbro execute: npm install npm run dev
+    Depois abra no navegador: http://localhost:3000
+    Nota: se "npm run dev" der erro, cole aqui a saída; às vezes o projeto usa yarn ou pnpm — aí eu te mostro o comando certo.
+
+    Publicar na web (recomendado — Vercel)
+
+    Vantagem: deploy automático a cada push, configurado para Next.js.
+    Passos rápidos:
+        Acesse https://vercel.com e faça login com GitHub (autorize acesso ao seu repositório).
+        Clique em "New Project" → importe o repositório gldsantos1987-web/devsbro.
+        Vercel detecta Next.js automaticamente; confirme as opções e clique em "Deploy".
+        Se houver variáveis de ambiente, crie-as em Settings → Environment Variables usando os valores de .env.example.
+        Quando terminar, a Vercel mostrará a URL do site (ex.: https://seu-projeto.vercel.app).
+
+Se preferir Netlify ou GitHub Pages eu explico também, mas para Next.js o Vercel é mais simples.
+
+Diz qual opção você quer (local ou publicar) que eu te guio passo a passo. Quer que eu espere a saída de algum comando agora?

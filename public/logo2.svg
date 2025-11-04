@@ -1,0 +1,208 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+ "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+
+<svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ width="1536.000000pt" height="1024.000000pt" viewBox="0 0 1536.000000 1024.000000"
+ preserveAspectRatio="xMidYMid meet">
+
+<defs>
+  <!-- glow used for eyes/mouth (unchanged) -->
+  <filter id="neonGlowUnder" x="-400%" y="-400%" width="900%" height="900%" primitiveUnits="userSpaceOnUse">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="alpha-sm"/>
+    <feFlood flood-color="#ffffff" flood-opacity="1" result="white-flood"/>
+    <feComposite in="white-flood" in2="alpha-sm" operator="in" result="white-core"/>
+    <feGaussianBlur in="white-core" stdDeviation="3" result="white-core-blur"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="color-blur1"/>
+    <feFlood flood-color="#1D4ED8" flood-opacity="1" result="flood-core"/>
+    <feComposite in="flood-core" in2="color-blur1" operator="in" result="core-col"/>
+    <feGaussianBlur in="core-col" stdDeviation="22" result="halo1"/>
+    <feGaussianBlur in="core-col" stdDeviation="40" result="halo2"/>
+    <feGaussianBlur in="core-col" stdDeviation="70" result="halo3"/>
+    <feBlend in="halo3" in2="halo2" mode="screen" result="blend1"/>
+    <feBlend in="blend1" in2="halo1" mode="screen" result="blend2"/>
+    <feBlend in="blend2" in2="white-core-blur" mode="screen" result="finalGlow"/>
+    <feMerge>
+      <feMergeNode in="finalGlow"/>
+      <feMergeNode in="core-col"/>
+    </feMerge>
+  </filter>
+
+  <!-- METALLIC-black gradiente intensificado para "preto de carro" (mais escuro) -->
+  <linearGradient id="helmetGrad" x1="100%" y1="5%" x2="0%" y2="95%">
+    <!-- base extremamente escura -->
+    <stop offset="0%" stop-color="#000203"/>
+    <!-- leve variação escura para leitura (mantém profundo) -->
+    <stop offset="28%" stop-color="#07090b"/>
+    <!-- pequeno hot band para simular verniz (bem estreito) -->
+    <stop offset="46%" stop-color="#121416"/>
+    <stop offset="50%" stop-color="#5a5d60"/>
+    <stop offset="54%" stop-color="#121416"/>
+    <!-- volta ao preto profundo -->
+    <stop offset="100%" stop-color="#020305"/>
+  </linearGradient>
+
+  <!-- stroke gradiente mais profundo para contorno definido -->
+  <linearGradient id="helmetStrokeGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#14171a"/>
+    <stop offset="60%" stop-color="#0b0d10"/>
+    <stop offset="100%" stop-color="#000000"/>
+  </linearGradient>
+
+  <!-- halo do stroke: ajustado para tons mais escuros -->
+  <filter id="helmetNeonStroke" x="-200%" y="-200%" width="600%" height="600%" primitiveUnits="userSpaceOnUse">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur-dark"/>
+    <feFlood flood-color="#04060a" flood-opacity="0.86" result="flood-dark"/>
+    <feComposite in="flood-dark" in2="blur-dark" operator="in" result="colored-dark"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur-light"/>
+    <feFlood flood-color="#3e444b" flood-opacity="0.20" result="flood-light"/>
+    <feComposite in="flood-light" in2="blur-light" operator="in" result="colored-light"/>
+    <feMerge>
+      <feMergeNode in="colored-light"/>
+      <feMergeNode in="colored-dark"/>
+    </feMerge>
+  </filter>
+
+  <!-- brilho/specular mais nítido para verniz de carro -->
+  <filter id="helmetGloss" x="-160%" y="-160%" width="380%" height="380%" primitiveUnits="userSpaceOnUse">
+    <!-- máscara suave baseado na forma -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="mask"/>
+    <!-- posiciona o brilho; ajuste dx/dy se quiser outro lado -->
+    <feOffset in="mask" dx="36" dy="-40" result="maskOff"/>
+    <feGaussianBlur in="maskOff" stdDeviation="24" result="softMask"/>
+    <!-- brilho difuso, bem sutil para não "estourar" o preto -->
+    <feFlood flood-color="#ffffff" flood-opacity="0.12" result="white"/>
+    <feComposite in="white" in2="softMask" operator="in" result="gloss"/>
+    <!-- componente especular (metal/verniz): mais forte e mais pontual -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="normBlur"/>
+    <feSpecularLighting in="normBlur" surfaceScale="4" specularConstant="1.6" specularExponent="64" lighting-color="#ffffff" result="specLight">
+      <fePointLight x="-1600" y="-2400" z="4200"/>
+    </feSpecularLighting>
+    <feGaussianBlur in="specLight" stdDeviation="4" result="specBlur"/>
+    <feComposite in="specBlur" in2="softMask" operator="in" result="specMasked"/>
+    <!-- combina specular + gloss + original -->
+    <feMerge>
+      <feMergeNode in="specMasked"/>
+      <feMergeNode in="gloss"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+
+  <!-- leve highlight extra borrado para borda metálica -->
+  <filter id="helmetHighlightBlur" x="-200%" y="-200%" width="700%" height="700%" primitiveUnits="userSpaceOnUse">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="hblur"/>
+    <feGaussianBlur in="hblur" stdDeviation="5" result="hblur2"/>
+    <feMerge>
+      <feMergeNode in="hblur2"/>
+      <feMergeNode in="hblur"/>
+    </feMerge>
+  </filter>
+
+  <style type="text/css"><![CDATA[
+    .neon-pulse { animation: neon-pulse 2200ms ease-in-out infinite; transform-origin:center; }
+    @keyframes neon-pulse {
+      0% { filter: drop-shadow(0 0 6px rgba(40,60,150,0.85)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 18px rgba(40,60,150,0.95)); transform: scale(1.01); }
+      100% { filter: drop-shadow(0 0 6px rgba(40,60,150,0.85)); transform: scale(1); }
+    }
+  ]]></style>
+</defs>
+
+<g transform="translate(0.000000,1024.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+
+  <!-- contorno neon (aparece por baixo do fill do capacete) -->
+  <path id="helmet-neon-stroke"
+      d="M5380 9303 c-158 -11 -365 -48 -515 -90 -897 -254 -1559 -1043 -1693
+-2019 l-18 -128 -98 -33 c-114 -39 -213 -99 -304 -187 -154 -147 -243 -330
+-271 -561 -14 -116 -15 -1121 -1 -1253 33 -309 160 -532 393 -691 63 -43 121
+-68 209 -90 l73 -19 17 -138 c19 -154 29 -214 64 -354 114 -465 363 -904 692
+-1221 353 -342 733 -531 1247 -621 l130 -23 2060 0 c2301 0 2160 -4 2450 70
+411 105 725 282 1033 579 315 304 530 656 654 1066 41 136 86 365 100 510 6
+69 12 126 13 127 1 2 36 12 79 23 118 30 225 91 322 183 140 132 222 281 268
+486 20 93 21 119 21 726 0 697 -2 719 -67 888 -91 237 -321 447 -562 512 l-62
+17 -12 111 c-68 617 -364 1185 -812 1559 -190 159 -443 309 -675 401 -208 83
+-492 147 -738 167 -116 9 -3872 12 -3997 3z m4000 -1356 c441 -119 798 -503
+875 -941 23 -133 23 -2663 0 -2806 -38 -232 -140 -438 -302 -610 -173 -185
+-370 -302 -602 -360 -155 -39 -263 -41 -2051 -38 -1610 3 -1731 5 -1815 22
+-428 85 -778 392 -915 804 -68 207 -64 99 -68 1547 -3 1394 -3 1421 45 1584
+120 415 503 757 918 821 28 4 896 7 1930 6 l1880 -1 105 -28z"
+      fill="none"
+      stroke="url(#helmetStrokeGrad)"
+      stroke-width="180"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      filter="url(#helmetNeonStroke)"
+      opacity="0.95"/>
+
+  <!-- capacete com gradiente METALICO + filtro de brilho/specular -->
+  <path fill="url(#helmetGrad)" filter="url(#helmetGloss)" d="M5380 9303 c-158 -11 -365 -48 -515 -90 -897 -254 -1559 -1043 -1693
+-2019 l-18 -128 -98 -33 c-114 -39 -213 -99 -304 -187 -154 -147 -243 -330
+-271 -561 -14 -116 -15 -1121 -1 -1253 33 -309 160 -532 393 -691 63 -43 121
+-68 209 -90 l73 -19 17 -138 c19 -154 29 -214 64 -354 114 -465 363 -904 692
+-1221 353 -342 733 -531 1247 -621 l130 -23 2060 0 c2301 0 2160 -4 2450 70
+411 105 725 282 1033 579 315 304 530 656 654 1066 41 136 86 365 100 510 6
+69 12 126 13 127 1 2 36 12 79 23 118 30 225 91 322 183 140 132 222 281 268
+486 20 93 21 119 21 726 0 697 -2 719 -67 888 -91 237 -321 447 -562 512 l-62
+17 -12 111 c-68 617 -364 1185 -812 1559 -190 159 -443 309 -675 401 -208 83
+-492 147 -738 167 -116 9 -3872 12 -3997 3z m4000 -1356 c441 -119 798 -503
+875 -941 23 -133 23 -2663 0 -2806 -38 -232 -140 -438 -302 -610 -173 -185
+-370 -302 -602 -360 -155 -39 -263 -41 -2051 -38 -1610 3 -1731 5 -1815 22
+-428 85 -778 392 -915 804 -68 207 -64 99 -68 1547 -3 1394 -3 1421 45 1584
+120 415 503 757 918 821 28 4 896 7 1930 6 l1880 -1 105 -28z"/>
+
+  <!-- HIGHLIGHT VISÍVEL: cópia branca borrada do capacete posicionada sobre a borda DIREITA/SUPERIOR -->
+  <path id="helmet-highlight"
+        d="M5380 9303 c-158 -11 -365 -48 -515 -90 -897 -254 -1559 -1043 -1693
+-2019 l-18 -128 -98 -33 c-114 -39 -213 -99 -304 -187 -154 -147 -243 -330
+-271 -561 -14 -116 -15 -1121 -1 -1253 33 -309 160 -532 393 -691 63 -43 121
+-68 209 -90 l73 -19 17 -138 c19 -154 29 -214 64 -354 114 -465 363 -904 692
+-1221 353 -342 733 -531 1247 -621 l130 -23 2060 0 c2301 0 2160 -4 2450 70
+411 105 725 282 1033 579 315 304 530 656 654 1066 41 136 86 365 100 510 6
+69 12 126 13 127 1 2 36 12 79 23 118 30 225 91 322 183 140 132 222 281 268
+486 20 93 21 119 21 726 0 697 -2 719 -67 888 -91 237 -321 447 -562 512 l-62
+17 -12 111 c-68 617 -364 1185 -812 1559 -190 159 -443 309 -675 401 -208 83
+-492 147 -738 167 -116 9 -3872 12 -3997 3z"
+        fill="#ffffff"
+        opacity="0.18"
+        transform="translate(240,-140) scale(0.998)"
+        filter="url(#helmetHighlightBlur)"/>
+
+  <!-- mouth glows / mouth real (unchanged) -->
+  <path id="mouth-glow-large" filter="url(#neonGlowUnder)" d="M6485 4214 c-65 -34 -95 -82 -95 -154 0 -114 82 -183 291 -245 437
+-131 1188 -103 1514 57 74 36 102 62 126 113 51 111 -14 231 -131 243 -35 3
+-82 -6 -186 -36 -177 -51 -210 -58 -330 -76 -315 -47 -661 -21 -957 73 -139
+44 -186 49 -232 25z" fill="#1D4ED8" opacity="0.85"/>
+  <path id="mouth-glow-mid" filter="url(#neonGlowUnder)" d="M6485 4214 c-65 -34 -95 -82 -95 -154 0 -114 82 -183 291 -245 437
+-131 1188 -103 1514 57 74 36 102 62 126 113 51 111 -14 231 -131 243 -35 3
+-82 -6 -186 -36 -177 -51 -210 -58 -330 -76 -315 -47 -661 -21 -957 73 -139
+44 -186 49 -232 25z" fill="#1D4ED8" opacity="0.98"/>
+  <path id="mouth" fill="#4F46E5" d="M6485 4214 c-65 -34 -95 -82 -95 -154 0 -114 82 -183 291 -245 437
+-131 1188 -103 1514 57 74 36 102 62 126 113 51 111 -14 231 -131 243 -35 3
+-82 -6 -186 -36 -177 -51 -210 -58 -330 -76 -315 -47 -661 -21 -957 73 -139
+44 -186 49 -232 25z"/>
+
+  <!-- eyes glows and eyes (unchanged) -->
+  <path id="eye-left-glow-large" filter="url(#neonGlowUnder)" d="M5823 7150 c-98 -21 -179 -85 -225 -178 l-33 -67 0 -755 0 -755 22
+-48 c31 -66 113 -150 176 -178 41 -19 70 -24 137 -24 76 0 92 3 152 33 76 37
+120 82 157 162 l26 55 3 720 c2 521 0 735 -8 775 -24 112 -86 191 -185 236
+-57 26 -159 37 -222 24z" fill="#1D4ED8" opacity="0.85"/>
+  <path id="eye-right-glow-large" filter="url(#neonGlowUnder)" d="M8723 7142 c-71 -23 -133 -69 -171 -127 -63 -96 -62 -78 -62 -856 0
+-461 4 -725 11 -757 62 -289 449 -354 614 -104 55 84 56 96 53 883 l-3 724
+-26 55 c-37 79 -81 125 -155 161 -81 40 -181 48 -261 21z" fill="#1D4ED8" opacity="0.85"/>
+  <path id="eye-left-glow-mid" filter="url(#neonGlowUnder)" d="M5823 7150 c-98 -21 -179 -85 -225 -178 l-33 -67 0 -755 0 -755 22
+-48 c31 -66 113 -150 176 -178 41 -19 70 -24 137 -24 76 0 92 3 152 33 76 37
+120 82 157 162 l26 55 3 720 c2 521 0 735 -8 775 -24 112 -86 191 -185 236
+-57 26 -159 37 -222 24z" fill="#1D4ED8" opacity="0.98"/>
+  <path id="eye-right-glow-mid" filter="url(#neonGlowUnder)" d="M8723 7142 c-71 -23 -133 -69 -171 -127 -63 -96 -62 -78 -62 -856 0
+-461 4 -725 11 -757 62 -289 449 -354 614 -104 55 84 56 96 53 883 l-3 724
+-26 55 c-37 79 -81 125 -155 161 -81 40 -181 48 -261 21z" fill="#1D4ED8" opacity="0.98"/>
+  <path id="eye-left" fill="#4F46E5" d="M5823 7150 c-98 -21 -179 -85 -225 -178 l-33 -67 0 -755 0 -755 22
+-48 c31 -66 113 -150 176 -178 41 -19 70 -24 137 -24 76 0 92 3 152 33 76 37
+120 82 157 162 l26 55 3 720 c2 521 0 735 -8 775 -24 112 -86 191 -185 236
+-57 26 -159 37 -222 24z"/>
+  <path id="eye-right" fill="#4F46E5" d="M8723 7142 c-71 -23 -133 -69 -171 -127 -63 -96 -62 -78 -62 -856 0
+-461 4 -725 11 -757 62 -289 449 -354 614 -104 55 84 56 96 53 883 l-3 724
+-26 55 c-37 79 -81 125 -155 161 -81 40 -181 48 -261 21z"/>
+
+</g>
+</svg>
